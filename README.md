@@ -28,5 +28,5 @@ Keep `Turbo (1988)(MicroIllusions)[cr PNA].adf` alongside Cargo.toml. The build 
 ## GitHub Pages
 
 1. Include the original ADF in the repository root so the runner can build the game. The published WebAssembly contains the game and its assets. The raw disk is outside the published directory.
-2. In the repository's **Settings → Pages**, keep **Deploy from a branch** selected with the root of `gh-pages` as the source.
-3. Push to the default branch or run **Deploy Turbo to GitHub Pages** from the Actions tab on that branch. The workflow publishes the web build to `gh-pages` and requests a Pages build. [Play Turbo](https://sdfgeoff.github.io/turbo-amiga/).
+2. In the repository's **Settings → Pages**, select **GitHub Actions** as the source.
+3. Push to the default branch or run **Deploy Turbo to GitHub Pages** from the Actions tab on that branch. [Play Turbo](https://sdfgeoff.github.io/turbo-amiga/). The workflow builds and publishes only `web/`.
