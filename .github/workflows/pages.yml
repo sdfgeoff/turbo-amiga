@@ -21,7 +21,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Rust WebAssembly target
-        run: rustup target add --toolchain stable wasm32-unknown-unknown
+        run: rustup toolchain install 1.94.1 --profile minimal --target wasm32-unknown-unknown
       - name: Build browser game
         run: ./build-web.sh
       - name: Validate site

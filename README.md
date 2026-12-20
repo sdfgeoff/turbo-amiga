@@ -22,7 +22,7 @@ During a race, Escape or P pauses and resumes. F10 ends the race. F2 returns to 
 Keep `Turbo (1988)(MicroIllusions)[cr PNA].adf` alongside Cargo.toml. The build script extracts the game and its assets from that specific revision. The resulting binaries contain original game material.
 
 1. Use `cargo +stable run --release` on Linux or Windows. Linux needs ALSA development files for linking and an OpenGL desktop.
-2. For the browser, run `rustup target add --toolchain stable wasm32-unknown-unknown` and `./build-web.sh` with Python 3 and a POSIX shell. This generates the offline HTML file and a web directory for static hosting.
+2. For the browser, run `rustup toolchain install 1.94.1 --profile minimal --target wasm32-unknown-unknown` and `./build-web.sh` with Python 3 and a POSIX shell. This generates the offline HTML file and a web directory for static hosting.
 3. Run `cargo +stable test --release` to exercise the original routines. See [reverse engineering notes](REVERSE.md) for the recovered offsets, test scope and fidelity limits.
 
 ## GitHub Pages

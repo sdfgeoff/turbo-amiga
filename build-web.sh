@@ -1,9 +1,9 @@
 #!/bin/sh
 set -eu
-cargo +stable build --locked --release --target wasm32-unknown-unknown
+cargo +1.94.1 build --locked --release --target wasm32-unknown-unknown
 cp "${CARGO_TARGET_DIR:-target}/wasm32-unknown-unknown/release/turbo.wasm" web/
 # Use only the platform and audio glue from the locked crates.
-cargo +stable metadata --locked --format-version 1 --filter-platform wasm32-unknown-unknown | python3 -c '
+cargo +1.94.1 metadata --locked --format-version 1 --filter-platform wasm32-unknown-unknown | python3 -c '
 import json, sys, pathlib
 roots = {p["name"]: pathlib.Path(p["manifest_path"]).parent for p in json.load(sys.stdin)["packages"]}
 print((roots["miniquad"]/"js/gl.js").read_text())
